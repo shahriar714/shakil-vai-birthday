@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,445 +6,224 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#a90027">
 <title>Happy Birthday Shakil Khan</title>
-
 <style>
-:root {
- --red:#c90032;
- --deep:#69001c;
- --gold:#ffe0a0;
- --cream:#fff4e8;
-}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#79001e;
- color:var(--cream);
- font-family:Georgia,serif;
- overflow-x:hidden;
-}
-button{font:inherit;cursor:pointer}
-#app{
- min-height:100vh;
- background:radial-gradient(ellipse at 50% 10%,#f12b50,#c90032 48%,#78001d);
- position:relative;
- overflow:hidden;
-}
-.screen{
- display:none;
- min-height:100vh;
- padding:35px 16px;
- position:relative;
- z-index:1;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
-}
-.screen.active{
- display:flex;
- animation:screenIn .85s ease both;
-}
-@keyframes screenIn{
- from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(5px)}
- to{opacity:1;transform:none;filter:blur(0)}
-}
-h1{
- font-size:clamp(36px,8vw,62px);
- color:#ffe3a5;
- text-shadow:0 3px #87001d,0 0 25px #ff9db3;
-}
+body{margin:0;background:#79001e;color:#fff4e8;font-family:Georgia,serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+#app{min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#f12b50,#c90032 48%,#78001d);position:relative;overflow:hidden}
+.screen{display:none;min-height:100vh;padding:35px 16px;position:relative;z-index:1;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex;animation:screenIn .85s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+h1{font-size:clamp(36px,8vw,62px);color:#ffe3a5;text-shadow:0 3px #87001d,0 0 25px #ff9db3}
 h2{color:#ffe3a5}
 p{line-height:1.75;color:#fff1e8}
-.kicker{
- font-size:11px;
- letter-spacing:3px;
- text-transform:uppercase;
- color:#ffe5b5;
-}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ffe5b5}
 .small{font-size:13px;color:#ffd9d9}
-.btn{
- border:1px solid #ffe1a0;
- color:white;
- background:linear-gradient(135deg,#f52c59,#970020);
- border-radius:999px;
- padding:14px 25px;
- letter-spacing:1px;
- font-size:12px;
- font-weight:bold;
- box-shadow:0 8px 23px #57001470;
- margin-top:12px;
- transition:.3s;
-}
+.btn{border:1px solid #ffe1a0;color:white;background:linear-gradient(135deg,#f52c59,#970020);border-radius:999px;padding:14px 25px;letter-spacing:1px;font-size:12px;font-weight:bold;box-shadow:0 8px 23px #57001470;margin-top:12px;transition:.3s}
 .btn:active{transform:scale(.95)}
 .btn:hover{transform:translateY(-3px)}
 .hidden{display:none!important}
-.panel{
- width:min(100%,510px);
- padding:25px 20px;
- border:1px solid #ffcf85;
- border-radius:23px;
- background:linear-gradient(145deg,#a90027ed,#71001ddd);
- box-shadow:0 18px 45px #59001466;
-}
+.panel{width:min(100%,510px);padding:25px 20px;border:1px solid #ffcf85;border-radius:23px;background:linear-gradient(145deg,#a90027ed,#71001ddd);box-shadow:0 18px 45px #59001466}
 .ornament{color:#ffd77a;letter-spacing:8px}
-.cake{
- font-size:100px;
- animation:bob 2.5s infinite ease-in-out;
-}
-@keyframes bob{
- 50%{transform:translateY(-12px) rotate(3deg)}
-}
+.cake{font-size:100px;animation:bob 2.5s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
 .glow{animation:glow 2s infinite alternate}
-@keyframes glow{
- to{text-shadow:0 0 25px #ffe4a8,0 0 45px #ff819b}
-}
-.name{
- width:min(100%,330px);
- padding:15px;
- border-radius:12px;
- border:1px solid #ffd68d;
- text-align:center;
- margin:15px 0;
-}
-.progress{
- position:absolute;
- top:17px;
- font-size:10px;
- letter-spacing:2px;
- color:#ffd9a2;
-}
-.balloons{
- display:grid;
- grid-template-columns:repeat(2,minmax(110px,145px));
- gap:22px;
- margin:20px 0;
-}
-.balloon{
- height:140px;
- border:2px solid #ffd889;
- border-radius:55% 55% 50% 50%;
- background:radial-gradient(circle at 32% 25%,#ffc2d0,#fa4774 42%,#ad0028 88%);
- color:white;
- box-shadow:inset -9px -10px 18px #76001b55,0 0 20px #ff9bb455;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
- animation:floatBall 2.5s infinite ease-in-out;
- transition:.3s;
-}
-.balloon:nth-child(2){animation-delay:.3s}
-.balloon:nth-child(3){animation-delay:.6s}
-.balloon:nth-child(4){animation-delay:.9s}
-.balloon:after{
- content:"";
- position:absolute;
- bottom:-14px;
- left:calc(50% - 6px);
- border-left:6px solid transparent;
- border-right:6px solid transparent;
- border-top:14px solid #f95b80;
-}
-@keyframes floatBall{
- 50%{transform:translateY(-9px) rotate(2deg)}
-}
-.balloon.popped{
- animation:pop .5s forwards;
- pointer-events:none;
-}
-@keyframes pop{
- 0%{transform:scale(1);opacity:1}
- 40%{transform:scale(1.3);opacity:1}
- 100%{transform:scale(.05) rotate(35deg);opacity:0}
-}
-.wish-card{
- max-width:430px;
- width:100%;
- padding:18px;
- border-radius:17px;
- background:linear-gradient(135deg,#fff1d9,#ffd2d9);
- color:#8d1730;
- font-size:18px;
- line-height:1.6;
- box-shadow:0 10px 30px #59001466;
- animation:wishIn .7s ease both;
-}
-@keyframes wishIn{
- from{opacity:0;transform:translateY(25px) scale(.85)}
- to{opacity:1;transform:none}
-}
-.envelope{
- font-size:100px;
- cursor:pointer;
- animation:pulse 1.8s infinite;
-}
+@keyframes glow{to{text-shadow:0 0 25px #ffe4a8,0 0 45px #ff819b}}
+.name{width:min(100%,330px);padding:15px;border-radius:12px;border:1px solid #ffd68d;text-align:center;margin:15px 0}
+.progress{position:absolute;top:17px;font-size:10px;letter-spacing:2px;color:#ffd9a2}
+
+/* BALLOONS */
+.balloons{display:grid;grid-template-columns:repeat(2,minmax(125px,155px));gap:22px;margin:25px 0;justify-content:center}
+.balloon-slot{height:175px;display:flex;align-items:center;justify-content:center;position:relative}
+.balloon{width:125px;height:145px;border:2px solid #ffd889;border-radius:55% 55% 50% 50%;background:radial-gradient(circle at 32% 25%,#ffc2d0,#fa4774 42%,#ad0028 88%);color:white;box-shadow:inset -9px -10px 18px #76001b55,0 0 20px #ff9bb455;display:flex;align-items:center;justify-content:center;position:relative;animation:floatBall 2.5s infinite ease-in-out;transition:.3s;font-size:12px;letter-spacing:1px}
+.balloon:after{content:"";position:absolute;bottom:-14px;left:calc(50% - 6px);border-left:6px solid transparent;border-right:6px solid transparent;border-top:14px solid #f95b80}
+.balloon.popped{animation:pop .45s forwards;pointer-events:none}
+@keyframes floatBall{50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes pop{0%{transform:scale(1);opacity:1}45%{transform:scale(1.35);opacity:1}100%{transform:scale(.05);opacity:0}}
+.balloon-wish{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:13px;border:1px solid #ffe0a0;border-radius:17px;background:linear-gradient(145deg,#fff0d8,#ffd0d9);color:#8d1730;font-size:14px;line-height:1.5;font-weight:bold;box-shadow:0 8px 25px #59001466;opacity:0;transform:scale(.65);pointer-events:none}
+.balloon-wish.show{animation:wishIn .7s ease forwards}
+@keyframes wishIn{to{opacity:1;transform:scale(1)}}
+
+.envelope{font-size:100px;cursor:pointer;animation:pulse 1.8s infinite}
 @keyframes pulse{50%{transform:scale(1.1)}}
-.letter{
- background:#fff4e7;
- color:#8a1830;
- border-radius:8px;
- padding:24px 20px;
- text-align:left;
- max-width:500px;
- width:100%;
- border:5px double #e8b76c;
- animation:wishIn .8s both;
-}
+.letter{background:#fff4e7;color:#8a1830;border-radius:8px;padding:24px 20px;text-align:left;max-width:500px;width:100%;border:5px double #e8b76c;animation:wishIn .8s both}
 .letter h2{color:#a60027;text-align:center}
 .letter p{color:#702037;font-size:15px}
 .sign{text-align:right;font-style:italic}
-.gift{
- font-size:110px;
- cursor:pointer;
- animation:gift 1.8s infinite;
-}
-@keyframes gift{
- 25%{transform:rotate(-6deg) scale(1.05)}
- 75%{transform:rotate(6deg) scale(1.05)}
-}
-.gallery{
- width:min(100%,560px);
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- margin:15px 0;
-}
-.photo-card{
- width:min(68vw,300px);
- padding:10px 10px 19px;
- background:#fff5eb;
- border-radius:8px;
- box-shadow:0 12px 30px #5e001c88;
- transform:rotate(-2deg);
-}
-.photo-card img{
- width:100%;
- height:310px;
- object-fit:cover;
- display:block;
- opacity:0;
- transform:scale(.9) translateY(18px);
- transition:opacity .8s,transform .8s;
-}
-.photo-card img.loaded{
- opacity:1;
- transform:scale(1) translateY(0);
- animation:photoIn .9s ease both;
-}
-@keyframes photoIn{
- 0%{filter:blur(9px);clip-path:inset(45% 0)}
- 100%{filter:blur(0);clip-path:inset(0)}
-}
-.caption{
- color:#b42b4b;
- font-style:italic;
- padding-top:12px;
- font-size:15px;
-}
-.arrow{
- border:1px solid #ffd78b;
- background:#8f001e;
- color:#ffe6bd;
- border-radius:50%;
- width:42px;
- height:42px;
- font-size:22px;
-}
+.gift{font-size:110px;cursor:pointer;animation:gift 1.8s infinite}
+@keyframes gift{25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.05)}}
+.gallery{width:min(100%,560px);display:flex;align-items:center;justify-content:center;gap:10px;margin:15px 0}
+.photo-card{width:min(68vw,300px);padding:10px 10px 19px;background:#fff5eb;border-radius:8px;box-shadow:0 12px 30px #5e001c88;transform:rotate(-2deg)}
+.photo-card img{width:100%;height:310px;object-fit:cover;display:block;opacity:0;transform:scale(.9) translateY(18px);transition:opacity .8s,transform .8s}
+.photo-card img.loaded{opacity:1;transform:scale(1) translateY(0);animation:photoIn .9s ease both}
+@keyframes photoIn{0%{filter:blur(9px);clip-path:inset(45% 0)}100%{filter:blur(0);clip-path:inset(0)}}
+.caption{color:#b42b4b;font-style:italic;padding-top:12px;font-size:15px}
+.arrow{border:1px solid #ffd78b;background:#8f001e;color:#ffe6bd;border-radius:50%;width:42px;height:42px;font-size:22px}
 .dots{display:flex;gap:8px;margin:8px}
 .dot{width:7px;height:7px;border-radius:50%;background:#ffffff66}
 .dot.on{background:#ffe09a;transform:scale(1.5)}
-.scratch-wrap{
- width:min(100%,340px);
- position:relative;
- margin:15px auto 20px;
- aspect-ratio:4/5;
- border:7px solid #fff2dc;
- border-radius:13px;
- overflow:hidden;
- box-shadow:0 15px 35px #65001488;
- background:white;
-}
-.scratch-wrap img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
-}
-#scratch{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- display:block;
- touch-action:none;
- z-index:2;
-}
+.scratch-wrap{width:min(100%,340px);position:relative;margin:15px auto 20px;aspect-ratio:4/5;border:7px solid #fff2dc;border-radius:13px;overflow:hidden;box-shadow:0 15px 35px #65001488;background:#fff}
+.scratch-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+#scratch{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:2}
 .final-heart{font-size:50px;animation:heart 1.3s infinite}
 @keyframes heart{50%{transform:scale(1.2)}}
-.sparkle{
- position:fixed;
- pointer-events:none;
- z-index:20;
- animation:fall 3.5s linear forwards;
-}
-@keyframes fall{
- to{transform:translateY(110vh) rotate(700deg);opacity:0}
-}
-@media(max-width:390px){
- .balloon{height:128px}
- .photo-card img{height:260px}
- .panel{padding:22px 16px}
-}
+.sparkle{position:fixed;pointer-events:none;z-index:20;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+@media(max-width:390px){.balloons{gap:12px}.balloon-slot{height:155px}.balloon{width:115px;height:132px}.photo-card img{height:260px}.panel{padding:22px 16px}}
 </style>
 </head>
-
 <body>
 <div id="app">
 
 <section class="screen active" id="s1">
- <div class="kicker">A little surprise made with love</div>
- <div class="cake">🎂</div>
- <div class="ornament">✦ ✧ ✦</div>
- <h1 class="glow">Happy Birthday</h1>
- <h2>Shakil Khan</h2>
- <p>Today is all about celebrating an amazing brother.</p>
- <div class="panel" style="max-width:340px;padding:14px">
-  <div class="small">COUNTDOWN TO 16 DECEMBER</div>
-  <h2 id="countdown">Loading...</h2>
- </div>
- <button class="btn" onclick="go(2)">OPEN YOUR SURPRISE →</button>
- <p class="small">Made with love, respect and lots of duas.</p>
+<div class="kicker">A little surprise made with love</div>
+<div class="cake">🎂</div>
+<div class="ornament">✦ ✧ ✦</div>
+<h1 class="glow">Happy Birthday</h1>
+<h2>Shakil Khan</h2>
+<p>Today is all about celebrating an amazing brother.</p>
+<div class="panel" style="max-width:340px;padding:14px">
+<div class="small">COUNTDOWN TO 16 DECEMBER</div>
+<h2 id="countdown">Loading...</h2>
+</div>
+<button class="btn" onclick="go(2)">OPEN YOUR SURPRISE →</button>
+<p class="small">Made with love, respect and lots of duas.</p>
 </section>
 
 <section class="screen" id="s2">
- <div class="progress">A SPECIAL SURPRISE · 01 / 06</div>
- <div class="ornament">✦ ✧ ✦</div>
- <h2>Just for you, Shakil</h2>
- <div class="panel">
-  <p>Someone special has a birthday today.<br>Are you ready for your little surprise?</p>
-  <input class="name" id="nameInput" value="Shakil Khan" placeholder="Enter your name">
-  <br>
-  <button class="btn" onclick="unlock()">UNLOCK SURPRISE ♥</button>
- </div>
+<div class="progress">A SPECIAL SURPRISE · 01 / 06</div>
+<div class="ornament">✦ ✧ ✦</div>
+<h2>Just for you, Shakil</h2>
+<div class="panel">
+<p>Someone special has a birthday today.<br>Are you ready for your little surprise?</p>
+<input class="name" id="nameInput" value="Shakil Khan" placeholder="Enter your name">
+<br>
+<button class="btn" onclick="unlock()">UNLOCK SURPRISE ♥</button>
+</div>
 </section>
 
 <section class="screen" id="s3">
- <div class="progress">A SPECIAL SURPRISE · 02 / 06</div>
- <div class="kicker">Make four wishes</div>
- <h2>Pop all 4 balloons</h2>
- <p>Tap each balloon to reveal a little wish.</p>
+<div class="progress">A SPECIAL SURPRISE · 02 / 06</div>
+<div class="kicker">Make four wishes</div>
+<h2>Pop all 4 balloons</h2>
+<p>Tap each balloon to reveal a little wish.</p>
 
- <div class="balloons">
-  <button class="balloon" onclick="popBalloon(this,0)">Tap to pop ♥</button>
-  <button class="balloon" onclick="popBalloon(this,1)">Tap to pop ♥</button>
-  <button class="balloon" onclick="popBalloon(this,2)">Tap to pop ♥</button>
-  <button class="balloon" onclick="popBalloon(this,3)">Tap to pop ♥</button>
- </div>
-
- <div id="wishCard" class="wish-card hidden"></div>
- <p id="balloonHint" class="small">Choose a balloon and make a wish.</p>
- <button class="btn hidden" id="balloonNext" onclick="go(4)">CONTINUE →</button>
+<div class="balloons">
+<div class="balloon-slot">
+<button class="balloon" onclick="popBalloon(this,0)">POP ME ♥</button>
+<div class="balloon-wish" id="wish0"></div>
+</div>
+<div class="balloon-slot">
+<button class="balloon" onclick="popBalloon(this,1)">POP ME ♥</button>
+<div class="balloon-wish" id="wish1"></div>
+</div>
+<div class="balloon-slot">
+<button class="balloon" onclick="popBalloon(this,2)">POP ME ♥</button>
+<div class="balloon-wish" id="wish2"></div>
+</div>
+<div class="balloon-slot">
+<button class="balloon" onclick="popBalloon(this,3)">POP ME ♥</button>
+<div class="balloon-wish" id="wish3"></div>
+</div>
+</div>
+<p id="balloonHint" class="small">Choose a balloon and make a wish.</p>
+<button class="btn hidden" id="balloonNext" onclick="go(4)">CONTINUE →</button>
 </section>
 
 <section class="screen" id="s4">
- <div class="progress">A SPECIAL SURPRISE · 03 / 06</div>
- <div class="kicker">A little letter for you</div>
- <h2>My Letter</h2>
- <p>Tap the envelope to open your birthday letter.</p>
- <div class="envelope" onclick="showLetter()">💌</div>
-
- <div class="letter hidden" id="letter">
-  <h2>Dear Shakil Bhai,</h2>
-  <p>Happy Birthday to a wonderful brother! May Allah bless you with good health, a long and peaceful life, and success in everything you do.</p>
-  <p>May your days be filled with happiness, your efforts bring beautiful results, and your heart always find reasons to smile.</p>
-  <p>Keep moving forward, keep shining, and never stop believing in yourself. May Allah protect you from every difficulty and make all your good dreams come true.</p>
-  <p class="sign">With lots of respect and duas,<br>Your younger brother ❤️</p>
- </div>
- <button class="btn hidden" id="letterNext" onclick="go(5)">CONTINUE →</button>
+<div class="progress">A SPECIAL SURPRISE · 03 / 06</div>
+<div class="kicker">A little letter for you</div>
+<h2>My Letter</h2>
+<p>Tap the envelope to open your birthday letter.</p>
+<div class="envelope" onclick="showLetter()">💌</div>
+<div class="letter hidden" id="letter">
+<h2>Dear Shakil Bhai,</h2>
+<p>Happy Birthday to a wonderful brother! May Allah bless you with good health, a long and peaceful life, and success in everything you do.</p>
+<p>May your days be filled with happiness, your efforts bring beautiful results, and your heart always find reasons to smile.</p>
+<p>Keep moving forward, keep shining, and never stop believing in yourself. May Allah protect you from every difficulty and make all your good dreams come true.</p>
+<p class="sign">With lots of respect and duas,<br>Your younger brother ❤️</p>
+</div>
+<button class="btn hidden" id="letterNext" onclick="go(5)">CONTINUE →</button>
 </section>
 
 <section class="screen" id="s5">
- <div class="progress">A SPECIAL SURPRISE · 04 / 06</div>
- <div class="kicker">A gift for someone special</div>
- <h2>Something is waiting for you...</h2>
- <p>Tap the gift to reveal your next surprise.</p>
- <div class="gift" id="gift" onclick="openGift()">🎁</div>
- <div id="giftMessage" class="hidden">
-  <h2>Wishing you endless happiness!</h2>
-  <p>May every new chapter of your life bring peace, success and beautiful memories.</p>
- </div>
- <button class="btn hidden" id="giftNext" onclick="go(6)">SEE OUR SWEET MOMENTS →</button>
+<div class="progress">A SPECIAL SURPRISE · 04 / 06</div>
+<div class="kicker">A gift for someone special</div>
+<h2>Something is waiting for you...</h2>
+<p>Tap the gift to reveal your next surprise.</p>
+<div class="gift" id="gift" onclick="openGift()">🎁</div>
+<div id="giftMessage" class="hidden">
+<h2>Wishing you endless happiness!</h2>
+<p>May every new chapter of your life bring peace, success and beautiful memories.</p>
+</div>
+<button class="btn hidden" id="giftNext" onclick="go(6)">SEE OUR SWEET MOMENTS →</button>
 </section>
 
 <section class="screen" id="s6">
- <div class="progress">A SPECIAL SURPRISE · 05 / 06</div>
- <div class="kicker">Little moments, lovely memories</div>
- <h2>Some Sweet Moments</h2>
- <p class="small">Swipe the cards or use the arrows.</p>
-
- <div class="gallery">
-  <button class="arrow" onclick="changePhoto(-1)">‹</button>
-  <div class="photo-card">
-   <img id="galleryImg" src="images/photo1.jpg" alt="Sweet memory">
-   <div class="caption" id="galleryCaption">A memory to keep forever ♥</div>
-  </div>
-  <button class="arrow" onclick="changePhoto(1)">›</button>
- </div>
-
- <div class="dots">
-  <span class="dot on"></span><span class="dot"></span>
-  <span class="dot"></span><span class="dot"></span>
- </div>
- <p class="small">Four memories, kept close to the heart.</p>
- <button class="btn" onclick="go(7)">CONTINUE →</button>
+<div class="progress">A SPECIAL SURPRISE · 05 / 06</div>
+<div class="kicker">Little moments, lovely memories</div>
+<h2>Some Sweet Moments</h2>
+<p class="small">Swipe the cards or use the arrows.</p>
+<div class="gallery">
+<button class="arrow" onclick="changePhoto(-1)">‹</button>
+<div class="photo-card">
+<img id="galleryImg" src="images/photo1.jpg" alt="Sweet memory">
+<div class="caption" id="galleryCaption">A memory to keep forever ♥</div>
+</div>
+<button class="arrow" onclick="changePhoto(1)">›</button>
+</div>
+<div class="dots">
+<span class="dot on"></span><span class="dot"></span>
+<span class="dot"></span><span class="dot"></span>
+</div>
+<p class="small">Four memories, kept close to the heart.</p>
+<button class="btn" onclick="go(7)">CONTINUE →</button>
 </section>
 
 <section class="screen" id="s7">
- <div class="progress">THE LAST LITTLE SURPRISE</div>
- <div class="kicker">A memory hidden just for you</div>
- <h2>Scratch to Reveal</h2>
- <p>Use your finger or mouse to gently scratch the golden cover.</p>
-
- <div class="scratch-wrap">
-  <img src="images/photo5.jpg" alt="Hidden birthday memory">
-  <canvas id="scratch"></canvas>
- </div>
-
- <p class="small" id="scratchHint">Keep scratching to reveal the picture underneath ✨</p>
- <button class="btn hidden" id="scratchNext" onclick="go(8)">ONE LAST SURPRISE →</button>
+<div class="progress">THE LAST LITTLE SURPRISE</div>
+<div class="kicker">A memory hidden just for you</div>
+<h2>Scratch to Reveal</h2>
+<p>Use your finger or mouse to gently scratch the golden cover.</p>
+<div class="scratch-wrap">
+<img src="images/photo5.jpg" alt="Hidden birthday memory">
+<canvas id="scratch"></canvas>
+</div>
+<p class="small" id="scratchHint">Keep scratching to reveal the picture underneath ✨</p>
+<button class="btn hidden" id="scratchNext" onclick="go(8)">ONE LAST SURPRISE →</button>
 </section>
 
 <section class="screen" id="s8">
- <div class="kicker">A wish from the heart</div>
- <div class="final-heart">❤️</div>
- <h1>Happy Birthday,<br>Shakil Khan!</h1>
- <div class="panel">
-  <p>May Allah fill your life with barakah, happiness, good health and countless blessings.</p>
-  <p>May every step take you closer to your dreams. Stay strong, stay kind, and keep smiling always.</p>
-  <h2>You deserve all the happiness in the world, Bhai!</h2>
-  <div class="ornament">✦ ✧ ✦</div>
-  <p class="small">With love, respect & duas — always.</p>
- </div>
- <button class="btn" onclick="celebrate()">CELEBRATE AGAIN 🎉</button>
- <p class="small">16 December · Your special day</p>
+<div class="kicker">A wish from the heart</div>
+<div class="final-heart">❤️</div>
+<h1>Happy Birthday,<br>Shakil Khan!</h1>
+<div class="panel">
+<p>May Allah fill your life with barakah, happiness, good health and countless blessings.</p>
+<p>May every step take you closer to your dreams. Stay strong, stay kind, and keep smiling always.</p>
+<h2>You deserve all the happiness in the world, Bhai!</h2>
+<div class="ornament">✦ ✧ ✦</div>
+<p class="small">With love, respect & duas — always.</p>
+</div>
+<button class="btn" onclick="celebrate()">CELEBRATE AGAIN 🎉</button>
+<p class="small">16 December · Your special day</p>
 </section>
 
 </div>
 
 <script>
 const wishes=[
- "May Allah bless you with good health, a long life and endless peace. 🤲",
- "May every hard work bring success, and every new day bring a reason to smile. ✨",
- "May your dreams come true one by one. Keep shining, Shakil Bhai! 🌟",
- "May Allah protect you, guide you and fill your life with barakah. ❤️"
+"May Allah bless you with good health, a long life and endless peace. 🤲",
+"May every hard work bring success, and every new day bring a reason to smile. ✨",
+"May your dreams come true one by one. Keep shining, Shakil Bhai! 🌟",
+"May Allah protect you, guide you and fill your life with barakah. ❤️"
 ];
 
 const captions=[
- "A memory to keep forever ♥",
- "Moments that make life beautiful ✨",
- "A little happiness, a lifetime of memories",
- "The best memories are made with family ❤️"
+"A memory to keep forever ♥",
+"Moments that make life beautiful ✨",
+"A little happiness, a lifetime of memories",
+"The best memories are made with family ❤️"
 ];
 
 let popped=0;
@@ -451,235 +231,225 @@ let photoIndex=0;
 let scratchDone=false;
 
 function updateCountdown(){
- const now=new Date();
- let target=new Date(now.getFullYear(),11,16);
- if(now>=target)target=new Date(now.getFullYear()+1,11,16);
- const diff=target-now;
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const mins=Math.floor(diff%3600000/60000);
- const secs=Math.floor(diff%60000/1000);
- document.getElementById("countdown").textContent=
- `${days}d ${hours}h ${mins}m ${secs}s`;
+const now=new Date();
+let target=new Date(now.getFullYear(),11,16);
+if(now>=target)target=new Date(now.getFullYear()+1,11,16);
+const diff=target-now;
+const days=Math.floor(diff/86400000);
+const hours=Math.floor(diff%86400000/3600000);
+const mins=Math.floor(diff%3600000/60000);
+const secs=Math.floor(diff%60000/1000);
+document.getElementById("countdown").textContent=`${days}d ${hours}h ${mins}m ${secs}s`;
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
 
 function go(n){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById("s"+n).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
-
- if(n===7){
-  scratchDone=false;
-  document.getElementById("scratchNext").classList.add("hidden");
-  document.getElementById("scratchHint").textContent=
-   "Keep scratching to reveal the picture underneath ✨";
-  requestAnimationFrame(()=>requestAnimationFrame(initScratch));
- }
- if(n===8)confetti(100);
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("s"+n).classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+if(n===7){
+scratchDone=false;
+document.getElementById("scratchNext").classList.add("hidden");
+document.getElementById("scratchHint").textContent="Keep scratching to reveal the picture underneath ✨";
+requestAnimationFrame(()=>requestAnimationFrame(initScratch));
+}
+if(n===8)confetti(100);
 }
 
 function unlock(){
- if(!document.getElementById("nameInput").value.trim()){
-  alert("Please enter your name first.");
-  return;
- }
- go(3);
+if(!document.getElementById("nameInput").value.trim()){
+alert("Please enter your name first.");
+return;
+}
+go(3);
 }
 
 function popBalloon(el,i){
- if(el.classList.contains("popped"))return;
- el.classList.add("popped");
- popped++;
- confetti(25);
+if(el.classList.contains("popped"))return;
+el.classList.add("popped");
+popped++;
 
- const card=document.getElementById("wishCard");
- card.classList.remove("hidden");
- card.textContent=wishes[i];
- card.style.animation="none";
- void card.offsetWidth;
- card.style.animation="wishIn .7s ease both";
+const wish=document.getElementById("wish"+i);
+wish.textContent=wishes[i];
+setTimeout(()=>wish.classList.add("show"),250);
 
- document.getElementById("balloonHint").textContent=
- `Wish ${popped} of 4 revealed!`;
+confetti(25);
+document.getElementById("balloonHint").textContent=`Wish ${popped} of 4 revealed!`;
 
- if(popped===4){
-  document.getElementById("balloonHint").textContent=
-  "All four wishes are yours. May every one come true! ♥";
-  document.getElementById("balloonNext").classList.remove("hidden");
-  confetti(80);
- }
+if(popped===4){
+document.getElementById("balloonHint").textContent="All four wishes are yours. May every one come true! ♥";
+document.getElementById("balloonNext").classList.remove("hidden");
+confetti(80);
+}
 }
 
 function showLetter(){
- document.getElementById("letter").classList.remove("hidden");
- document.getElementById("letterNext").classList.remove("hidden");
- document.querySelector(".envelope").textContent="💖";
- confetti(25);
+document.getElementById("letter").classList.remove("hidden");
+document.getElementById("letterNext").classList.remove("hidden");
+document.querySelector(".envelope").textContent="💖";
+confetti(25);
 }
 
 function openGift(){
- const gift=document.getElementById("gift");
- gift.textContent="🎉";
- gift.style.transform="scale(1.2)";
- document.getElementById("giftMessage").classList.remove("hidden");
- document.getElementById("giftNext").classList.remove("hidden");
- confetti(60);
+document.getElementById("gift").textContent="🎉";
+document.getElementById("gift").style.transform="scale(1.2)";
+document.getElementById("giftMessage").classList.remove("hidden");
+document.getElementById("giftNext").classList.remove("hidden");
+confetti(60);
 }
 
 function loadPhoto(){
- const img=document.getElementById("galleryImg");
- img.classList.remove("loaded");
- img.onload=()=>img.classList.add("loaded");
- img.onerror=()=>img.classList.add("loaded");
- img.src=`images/photo${photoIndex+1}.jpg`;
-
- document.getElementById("galleryCaption").textContent=captions[photoIndex];
- document.querySelectorAll(".dot").forEach((d,i)=>{
-  d.classList.toggle("on",i===photoIndex);
- });
+const img=document.getElementById("galleryImg");
+img.classList.remove("loaded");
+img.onload=()=>img.classList.add("loaded");
+img.onerror=()=>img.classList.add("loaded");
+img.src=`images/photo${photoIndex+1}.jpg`;
+document.getElementById("galleryCaption").textContent=captions[photoIndex];
+document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on",i===photoIndex));
 }
 
 function changePhoto(d){
- photoIndex=(photoIndex+d+4)%4;
- loadPhoto();
+photoIndex=(photoIndex+d+4)%4;
+loadPhoto();
 }
 
 document.querySelector(".gallery").addEventListener("touchstart",e=>{
- window.touchX=e.changedTouches[0].screenX;
+window.touchX=e.changedTouches[0].screenX;
 },{passive:true});
 
 document.querySelector(".gallery").addEventListener("touchend",e=>{
- const dx=e.changedTouches[0].screenX-window.touchX;
- if(Math.abs(dx)>45)changePhoto(dx<0?1:-1);
+const dx=e.changedTouches[0].screenX-window.touchX;
+if(Math.abs(dx)>45)changePhoto(dx<0?1:-1);
 },{passive:true});
 
+/* SCRATCH CARD: NO AUTOMATIC CLEARING */
 function initScratch(){
- const canvas=document.getElementById("scratch");
- const wrap=canvas.parentElement;
- const rect=wrap.getBoundingClientRect();
- const w=Math.round(rect.width);
- const h=Math.round(rect.height);
- if(!w||!h)return;
+const canvas=document.getElementById("scratch");
+const wrap=canvas.parentElement;
+const rect=wrap.getBoundingClientRect();
+const w=Math.round(rect.width);
+const h=Math.round(rect.height);
+if(!w||!h)return;
 
- const dpr=Math.min(window.devicePixelRatio||1,2);
- canvas.width=Math.round(w*dpr);
- canvas.height=Math.round(h*dpr);
- canvas.style.width=w+"px";
- canvas.style.height=h+"px";
+const dpr=Math.min(window.devicePixelRatio||1,2);
+canvas.width=Math.round(w*dpr);
+canvas.height=Math.round(h*dpr);
+canvas.style.width=w+"px";
+canvas.style.height=h+"px";
 
- const ctx=canvas.getContext("2d",{willReadFrequently:true});
- ctx.setTransform(dpr,0,0,dpr,0,0);
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
+ctx.setTransform(dpr,0,0,dpr,0,0);
 
- // Paint the complete opaque cover before enabling scratching.
- const grad=ctx.createLinearGradient(0,0,w,h);
- grad.addColorStop(0,"#fff0bd");
- grad.addColorStop(.45,"#d9a747");
- grad.addColorStop(1,"#fff0c4");
- ctx.globalCompositeOperation="source-over";
- ctx.fillStyle=grad;
- ctx.fillRect(0,0,w,h);
+const grad=ctx.createLinearGradient(0,0,w,h);
+grad.addColorStop(0,"#fff0bd");
+grad.addColorStop(.45,"#d9a747");
+grad.addColorStop(1,"#fff0c4");
 
- ctx.fillStyle="#8d1730";
- ctx.textAlign="center";
- ctx.font="bold 22px Georgia";
- ctx.fillText("A SPECIAL MEMORY",w/2,h/2-13);
- ctx.font="15px Georgia";
- ctx.fillText("Scratch here to reveal ♥",w/2,h/2+20);
+ctx.globalCompositeOperation="source-over";
+ctx.fillStyle=grad;
+ctx.fillRect(0,0,w,h);
 
- let drawing=false;
- let moves=0;
+ctx.fillStyle="#8d1730";
+ctx.textAlign="center";
+ctx.font="bold 22px Georgia";
+ctx.fillText("A SPECIAL MEMORY",w/2,h/2-13);
+ctx.font="15px Georgia";
+ctx.fillText("Scratch here to reveal ♥",w/2,h/2+20);
 
- function point(e){
-  const r=canvas.getBoundingClientRect();
-  return{x:e.clientX-r.left,y:e.clientY-r.top};
- }
+let drawing=false;
+let lastCheck=0;
 
- function erase(e){
-  if(!drawing||scratchDone)return;
-  e.preventDefault();
-  const p=point(e);
-  ctx.globalCompositeOperation="destination-out";
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,25,0,Math.PI*2);
-  ctx.fill();
-  moves++;
-  if(moves%5===0)checkProgress();
- }
+function point(e){
+const r=canvas.getBoundingClientRect();
+return{x:e.clientX-r.left,y:e.clientY-r.top};
+}
 
- function checkProgress(){
-  if(scratchDone)return;
-  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  let transparent=0,total=0;
-  for(let i=3;i<data.length;i+=144){
-   total++;
-   if(data[i]<40)transparent++;
-  }
+function erase(e){
+if(!drawing||scratchDone)return;
+e.preventDefault();
 
-  if(total&&transparent/total>.34){
-   scratchDone=true;
-   ctx.clearRect(0,0,w,h);
-   canvas.style.pointerEvents="none";
-   document.getElementById("scratchHint").textContent=
-    "You revealed the memory! Hope it makes you smile. ❤️";
-   document.getElementById("scratchNext").classList.remove("hidden");
-   confetti(70);
-  }
- }
+const p=point(e);
+ctx.globalCompositeOperation="destination-out";
+ctx.beginPath();
+ctx.arc(p.x,p.y,19,0,Math.PI*2);
+ctx.fill();
 
- canvas.onpointerdown=e=>{
-  if(scratchDone)return;
-  drawing=true;
-  canvas.setPointerCapture(e.pointerId);
-  erase(e);
- };
- canvas.onpointermove=erase;
- canvas.onpointerup=()=>{
-  drawing=false;
-  checkProgress();
- };
- canvas.onpointercancel=()=>drawing=false;
+lastCheck++;
+if(lastCheck%12===0)checkProgress();
+}
+
+function checkProgress(){
+if(scratchDone)return;
+
+const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+let transparent=0;
+let total=0;
+
+/* Sample the canvas to measure how much has actually been scratched */
+const step=4;
+for(let y=0;y<canvas.height;y+=step){
+for(let x=0;x<canvas.width;x+=step){
+const alpha=data[(y*canvas.width+x)*4+3];
+total++;
+if(alpha<40)transparent++;
+}
+}
+
+const percentage=total?transparent/total:0;
+
+/* Only finish after 85% of the cover is scratched */
+if(percentage>=0.85){
+scratchDone=true;
+ctx.clearRect(0,0,w,h);
+canvas.style.pointerEvents="none";
+document.getElementById("scratchHint").textContent="You revealed the memory! Hope it makes you smile. ❤️";
+document.getElementById("scratchNext").classList.remove("hidden");
+confetti(70);
+}
+}
+
+canvas.onpointerdown=e=>{
+if(scratchDone)return;
+drawing=true;
+canvas.setPointerCapture(e.pointerId);
+erase(e);
+};
+
+canvas.onpointermove=erase;
+
+canvas.onpointerup=()=>{
+drawing=false;
+checkProgress();
+};
+
+canvas.onpointercancel=()=>drawing=false;
 }
 
 function confetti(count=55){
- const symbols=["✦","♥","✧","❀"];
- const colors=["#ffe39a","#fff4e6","#ff8ba7","#ffcf5c","#ffffff"];
+const symbols=["✦","♥","✧","❀"];
+const colors=["#ffe39a","#fff4e6","#ff8ba7","#ffcf5c","#ffffff"];
 
- for(let i=0;i<count;i++){
-  const el=document.createElement("i");
-  el.className="sparkle";
-  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+"vw";
-  el.style.top=(-10-Math.random()*35)+"px";
-  el.style.color=colors[i%colors.length];
-  el.style.fontSize=(11+Math.random()*18)+"px";
-  el.style.animationDuration=(2.4+Math.random()*2.5)+"s";
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),5500);
- }
+for(let i=0;i<count;i++){
+const el=document.createElement("i");
+el.className="sparkle";
+el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+el.style.left=Math.random()*100+"vw";
+el.style.top=(-10-Math.random()*35)+"px";
+el.style.color=colors[i%colors.length];
+el.style.fontSize=(11+Math.random()*18)+"px";
+el.style.animationDuration=(2.4+Math.random()*2.5)+"s";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),5500);
+}
 }
 
 function celebrate(){
- confetti(150);
- for(let i=0;i<15;i++){
-  setTimeout(()=>confetti(12),i*180);
- }
+confetti(150);
+for(let i=0;i<15;i++)setTimeout(()=>confetti(12),i*180);
 }
-
-setInterval(()=>{
- const h=document.createElement("span");
- h.className="sparkle";
- h.textContent="♥";
- h.style.left=Math.random()*100+"vw";
- h.style.top="100vh";
- h.style.color="#ffd78a";
- h.style.animationDuration="7s";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),7500);
-},1200);
 
 loadPhoto();
 </script>
 </body>
- </html>
+</html>
